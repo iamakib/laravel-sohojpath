@@ -1,0 +1,33 @@
+# VS Code-এর REST Client এক্সটেনশন দিয়ে চালান (অধ্যায় ২০–২১)।
+# প্রতিটি অনুরোধের ওপরে "Send Request" ক্লিক করুন।
+# php artisan serve চালালে ঠিকানা http://localhost:8000, Herd-এ http://kotha.test
+@base = http://localhost:8000
+
+### সব পোস্ট
+GET {{base}}/api/posts?page=2
+Accept: application/json
+
+### একটি পোস্ট (না থাকলে 404 JSON)
+GET {{base}}/api/posts/9999
+Accept: application/json
+
+### ১. লগইন — রেসপন্স থেকে token কপি করে নিচের @token-এ বসান
+POST {{base}}/api/login
+Accept: application/json
+Content-Type: application/json
+
+{ "email": "test@example.com", "password": "password", "device_name": "vscode" }
+
+### ২. নতুন পোস্ট (টোকেনসহ)
+@token = এখানে-টোকেন-বসান
+POST {{base}}/api/posts
+Accept: application/json
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "title": "API থেকে প্রথম পোস্ট", "body": "মোবাইল অ্যাপ থেকে লেখা হলো, কী মজা!" }
+
+### ৩. লগআউট (এই টোকেনটি মুছে যাবে)
+POST {{base}}/api/logout
+Accept: application/json
+Authorization: Bearer {{token}}
